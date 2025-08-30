@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭健康档案管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="家庭健康档案管理系统 - 记录血压、用药、症状等健康数据">
+    <meta name="keywords" content="健康档案,血压记录,用药管理,症状跟踪">
+    
+    <!-- PWA支持 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- 微信分享优化 -->
+    <meta property="og:title" content="家庭健康档案管理系统">
+    <meta property="og:description" content="方便记录家庭成员的血压、用药、症状等健康数据">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-username.github.io/family-health-record/">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <div class="header-content">
+                <i class="fas fa-heartbeat header-icon"></i>
+                <h1>家庭健康档案管理系统</h1>
+                <p class="header-subtitle">记录与管理家庭成员的健康数据</p>
+            </div>
+            
+            <!-- 分享按钮 -->
+            <div class="share-section">
+                <button id="shareBtn" class="share-btn">
+                    <i class="fas fa-share-alt"></i>
+                    分享给家人
+                </button>
+            </div>
+        </header>
+
+        <main class="members-grid">
+            <div class="member-card" data-member="王庆生">
+                <div class="member-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>王庆生</h3>
+                <p>点击进入健康档案</p>
+                <div class="member-stats">
+                    <span id="stats-王庆生">暂无记录</span>
+                </div>
+            </div>
+
+            <div class="member-card" data-member="何秀英">
+                <div class="member-avatar">
+                    <i class="fas fa-female"></i>
+                </div>
+                <h3>何秀英</h3>
+                <p>点击进入健康档案</p>
+                <div class="member-stats">
+                    <span id="stats-何秀英">暂无记录</span>
+                </div>
+            </div>
+
+            <div class="member-card" data-member="王利华">
+                <div class="member-avatar">
+                    <i class="fas fa-male"></i>
+                </div>
+                <h3>王利华</h3>
+                <p>点击进入健康档案</p>
+                <div class="member-stats">
+                    <span id="stats-王利华">暂无记录</span>
+                </div>
+            </div>
+
+            <div class="member-card" data-member="王利伟">
+                <div class="member-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>王利伟</h3>
+                <p>点击进入健康档案</p>
+                <div class="member-stats">
+                    <span id="stats-王利伟">暂无记录</span>
+                </div>
+            </div>
+
+            <div class="member-card" data-member="王洪艳">
+                <div class="member-avatar">
+                    <i class="fas fa-female"></i>
+                </div>
+                <h3>王洪艳</h3>
+                <p>点击进入健康档案</p>
+                <div class="member-stats">
+                    <span id="stats-王洪艳">暂无记录</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- 使用说明 -->
+        <div class="info-section">
+            <div class="info-card">
+                <h3><i class="fas fa-info-circle"></i> 使用说明</h3>
+                <ul>
+                    <li>点击家庭成员卡片进入个人健康档案</li>
+                    <li>支持记录血压、用药、症状等健康数据</li>
+                    <li>数据保存在本地，保护隐私安全</li>
+                    <li>支持数据导出，便于备份和分析</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 成员详情页面模板 -->
+        <div id="memberPage" class="member-page" style="display: none;">
+            <div class="page-header">
+                <button id="backBtn" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    返回
+                </button>
+                <h2 id="memberName">成员档案</h2>
+                <div class="page-actions">
+                    <button id="exportBtn" class="export-btn">
+                        <i class="fas fa-download"></i>
+                        导出数据
+                    </button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="bloodPressure">
+                    <i class="fas fa-heartbeat"></i>
+                    血压记录
+                </button>
+                <button class="tab" data-tab="medication">
+                    <i class="fas fa-pills"></i>
+                    用药记录
+                </button>
+                <button class="tab" data-tab="symptoms">
+                    <i class="fas fa-stethoscope"></i>
+                    症状记录
+                </button>
+            </div>
+
+            <!-- 血压记录 -->
+            <div id="bloodPressureTab" class="tab-content active">
+                <div class="form-section">
+                    <h3>添加血压记录</h3>
+                    <form id="bloodPressureForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="systolic">收缩压 (mmHg)</label>
+                                <input type="number" id="systolic" required min="50" max="300">
+                            </div>
+                            <div class="form-group">
+                                <label for="diastolic">舒张压 (mmHg)</label>
+                                <input type="number" id="diastolic" required min="30" max="200">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bloodPressureTime">测量时间</label>
+                            <input type="datetime-local" id="bloodPressureTime" required>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-plus"></i>
+                            添加记录
+                        </button>
+                    </form>
+                </div>
+
+                <div class="records-section">
+                    <h3>血压记录历史</h3>
+                    <div id="bloodPressureRecords" class="records-table">
+                        <!-- 记录将通过JavaScript插入 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用药记录 -->
+            <div id="medicationTab" class="tab-content">
+                <div class="form-section">
+                    <h3>添加用药记录</h3>
+                    <form id="medicationForm">
+                        <div class="form-group">
+                            <label for="medicationName">药品名称</label>
+                            <input type="text" id="medicationName" required placeholder="请输入药品名称">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dosage">剂量</label>
+                                <input type="text" id="dosage" required placeholder="如：500mg">
+                            </div>
+                            <div class="form-group">
+                                <label for="frequency">服用频率</label>
+                                <select id="frequency" required>
+                                    <option value="">请选择</option>
+                                    <option value="每日1次">每日1次</option>
+                                    <option value="每日2次">每日2次</option>
+                                    <option value="每日3次">每日3次</option>
+                                    <option value="每日4次">每日4次</option>
+                                    <option value="每2日1次">每2日1次</option>
+                                    <option value="每周1次">每周1次</option>
+                                    <option value="需要时服用">需要时服用</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="medicationTime">服用时间</label>
+                            <input type="datetime-local" id="medicationTime" required>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-plus"></i>
+                            添加记录
+                        </button>
+                    </form>
+                </div>
+
+                <div class="records-section">
+                    <h3>用药记录历史</h3>
+                    <div id="medicationRecords" class="records-table">
+                        <!-- 记录将通过JavaScript插入 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 症状记录 -->
+            <div id="symptomsTab" class="tab-content">
+                <div class="form-section">
+                    <h3>添加症状记录</h3>
+                    <form id="symptomsForm">
+                        <div class="form-group">
+                            <label for="symptomType">症状类型</label>
+                            <select id="symptomType" required>
+                                <option value="">请选择症状</option>
+                                <option value="头痛">头痛</option>
+                                <option value="发热">发热</option>
+                                <option value="咳嗽">咳嗽</option>
+                                <option value="乏力">乏力</option>
+                                <option value="恶心">恶心</option>
+                                <option value="呕吐">呕吐</option>
+                                <option value="腹痛">腹痛</option>
+                                <option value="腹泻">腹泻</option>
+                                <option value="便秘">便秘</option>
+                                <option value="胸痛">胸痛</option>
+                                <option value="气短">气短</option>
+                                <option value="关节痛">关节痛</option>
+                                <option value="失眠">失眠</option>
+                                <option value="食欲不振">食欲不振</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="severity">严重程度</label>
+                            <select id="severity" required>
+                                <option value="">请选择程度</option>
+                                <option value="轻微">轻微</option>
+                                <option value="中等">中等</option>
+                                <option value="严重">严重</option>
+                                <option value="非常严重">非常严重</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="symptomDescription">详细描述</label>
+                            <textarea id="symptomDescription" rows="3" placeholder="请描述症状的具体情况..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="symptomTime">发生时间</label>
+                            <input type="datetime-local" id="symptomTime" required>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-plus"></i>
+                            添加记录
+                        </button>
+                    </form>
+                </div>
+
+                <div class="records-section">
+                    <h3>症状记录历史</h3>
+                    <div id="symptomsRecords" class="records-table">
+                        <!-- 记录将通过JavaScript插入 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 安装提示 -->
+    <div id="installPrompt" class="install-prompt" style="display: none;">
+        <div class="install-content">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>安装到手机</h3>
+            <p>将此应用添加到主屏幕，获得更好的使用体验</p>
+            <button id="installBtn" class="install-btn">立即安装</button>
+            <button id="dismissBtn" class="dismiss-btn">稍后再说</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
